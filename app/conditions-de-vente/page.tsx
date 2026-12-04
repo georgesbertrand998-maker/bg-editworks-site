@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../seo";
 
-export const metadata: Metadata = {
-  title: "Conditions de commande — BG EDITWORKS",
-  description: "Acompte, paiement, annulation et cadre de collaboration de BG EDITWORKS.",
-};
+export const metadata: Metadata = pageMetadata("/conditions-de-vente", "Conditions de commande — BG EDITWORKS", "Acompte, paiement, annulation et cadre de collaboration de BG EDITWORKS.");
 
 const essentials = [
   ["01", "Devis accepté", "La demande devient une commande ferme."],

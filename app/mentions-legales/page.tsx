@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Mentions légales — BG EDITWORKS",
-  description: "Mentions légales et informations de confidentialité de BG EDITWORKS.",
-};
+export const metadata: Metadata = pageMetadata("/mentions-legales", "Mentions légales — BG EDITWORKS", "Mentions légales et informations de confidentialité de BG EDITWORKS.");
 
 export default function LegalPage() {
   return <main className="legal-page">

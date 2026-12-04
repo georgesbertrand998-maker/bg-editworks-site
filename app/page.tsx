@@ -1,7 +1,7 @@
 import { pageMetadata } from "./seo";
 import { SiteExperience } from "./site-experience";
 
-export const metadata = pageMetadata("/", "Monteur vidéo freelance & motion design | BG EDITWORKS", "Montage vidéo à distance pour entreprises, agences et créateurs : formats courts, interviews, sous-titrage et animation. Découvrez les exemples et tarifs.");
+export const metadata = pageMetadata("/", "Monteur vidéo freelance & motion designer | BG EDITWORKS", "Montage vidéo, Shorts, Reels, TikTok, podcasts et motion design par Bertrand Georges, monteur indépendant dans la Nièvre. Travail à distance partout en France.");
 
 export default function Home() {
   return <SiteExperience />;

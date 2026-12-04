@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "../seo";
 
-export const metadata: Metadata = {
-  title: "Le studio — Bertrand, monteur vidéo | BG EDITWORKS",
-  description: "Je m'appelle Bertrand : près de vingt ans en cuisine gastronomique en Europe, aujourd'hui monteur vidéo et motion designer. Un seul interlocuteur, en français, anglais ou allemand.",
-};
+export const metadata: Metadata = pageMetadata("/a-propos", "Bertrand Georges, monteur vidéo dans la Nièvre | BG EDITWORKS", "Près de vingt ans en cuisine gastronomique, aujourd’hui monteur vidéo et motion designer. Un seul interlocuteur, en français, anglais ou allemand.");
 
 const css = `
 .studio-page{min-height:100vh;background:#0b0b0c;color:#ece9e6}

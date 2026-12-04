@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../seo";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Politique de confidentialité — BG EDITWORKS", description: "Politique de confidentialité de BG EDITWORKS." };
+export const metadata: Metadata = pageMetadata("/politique-de-confidentialite", "Politique de confidentialité — BG EDITWORKS", "Politique de confidentialité de BG EDITWORKS.");
 
 const sections = [
   ["01", "Responsable du traitement", <><p><strong>Bertrand Paul Emmanuel GEORGES EI</strong>, exploitant de BG EDITWORKS, est responsable du traitement des données transmises par e-mail, téléphone ou demande de devis.</p><p>Adresse professionnelle : 14 rue Romain Rolland, 58200 Cosne-Cours-sur-Loire, France. SIREN : 109 009 688 · SIRET : 109 009 688 00010.</p><p>Contact : <a href="mailto:bgeditworks@gmail.com">bgeditworks@gmail.com</a></p></>],

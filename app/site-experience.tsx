@@ -91,6 +91,7 @@ export function SiteExperience({ focus }: { focus?: string } = {}) {
     document.addEventListener("keydown", closeOnEscape);
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, [menuOpen]);
+  const HeroLabel = focus ? "p" : "h1";
   const ServicesHeading = focus === "services" ? "h1" : "h2";
   const OffersHeading = focus === "offres" || focus === "options" ? "h1" : "h2";
   const PortfolioHeading = focus === "portfolio" ? "h1" : "h2";
@@ -110,8 +111,8 @@ export function SiteExperience({ focus }: { focus?: string } = {}) {
     <section className="hero" id="top">
       <div className="hero-scene" aria-hidden="true"><div className="smoke smoke-a"/><div className="smoke smoke-b"/><div className="camera"><span className="reel reel-a"/><span className="reel reel-b"/><span className="camera-body"/><span className="lens"/><span className="tripod"/></div><div className="scanline"/></div>
       <div className="hero-copy">
-        <p className="eyebrow"><span/> Studio indépendant de post-production</p>
-        <h1>DONNEZ DU <em>RYTHME</em><br/>À VOS IMAGES.</h1>
+        <HeroLabel className="eyebrow"><span/> Monteur vidéo freelance &amp; motion designer</HeroLabel>
+        <p className="hero-title">DONNEZ DU <em>RYTHME</em><br/>À VOS IMAGES.</p>
         <p className="hero-lead">Montage vidéo, motion design et animation 2D pour transformer vos rushes en contenus qui captent l’attention.</p>
       <div className="hero-actions"><a className="button button-primary" href="/offres">Voir les offres <span>↘</span></a><a className="button button-ghost" href="/devis">Devis en ligne</a></div>
       </div>
