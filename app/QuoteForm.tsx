@@ -8,11 +8,16 @@ const packages = {
     ["Montage personnel premium", 480],
     ["Créateur & réseaux", 690],
     ["Film souvenir / événement", 950],
+    ["Podcast vidéo — épisode", 250],
+    ["Podcast vidéo — épisode + 3 extraits", 350],
   ],
   professionnel: [
     ["Montage professionnel", 650],
     ["Montage + Motion", 890],
     ["Campagne multi-format", 1450],
+    ["Podcast vidéo — épisode", 250],
+    ["Podcast vidéo — épisode + 3 extraits", 350],
+    ["Podcast mensuel — 4 épisodes + 12 extraits (par mois)", 1250],
   ],
 } as const;
 
@@ -28,7 +33,8 @@ const options = [
   ["Sous-titrage", 90], ["Format supplémentaire", 95],
   ["Miniature / visuel", 75], ["Étalonnage avancé", 190],
   ["Nettoyage audio avancé", 140], ["Motion design supplémentaire", 260],
-  ["Animation 2D personnalisée", 420], ["Livraison prioritaire", 0],
+  ["Animation 2D personnalisée", 420], ["Extrait podcast supplémentaire", 35],
+  ["Livraison prioritaire", 0],
 ] as const;
 
 export default function QuoteForm() {

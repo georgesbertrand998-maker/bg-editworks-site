@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const services = [
-  { n: "01", title: "Montage vidéo", tool: "Premiere Pro", image: "/process-ajustements.webp", position: "center", text: "Interviews, contenus de marque, formats YouTube et réseaux sociaux : un montage précis, rythmé et pensé pour votre audience." },
+  { n: "01", title: "Montage vidéo", tool: "Premiere Pro", image: "/process-ajustements.webp", position: "center", text: "Interviews, podcasts filmés, contenus de marque, formats YouTube et réseaux sociaux : un montage précis, rythmé et pensé pour votre audience." },
   { n: "02", title: "Motion Design", tool: "After Effects", image: "/process-creation.webp", position: "center", text: "Titres, habillages graphiques, logos animés et transitions sur mesure pour donner une identité forte à vos contenus." },
   { n: "03", title: "Animation 2D", tool: "Design en mouvement", image: "/process-echange.webp", position: "center 42%", text: "Des animations claires et modernes pour expliquer, promouvoir ou raconter votre message avec impact." },
   { n: "04", title: "Post-production", tool: "Image · Son · Export", image: "/process-cadrage.webp", position: "center", text: "Étalonnage, nettoyage audio, sous-titrage et exports optimisés pour chaque canal de diffusion." },
@@ -27,7 +27,7 @@ const animationNotes = [
 const steps = [
   ["01", "Échange", "Vous partagez votre objectif, vos références et vos fichiers."],
   ["02", "Cadrage", "Le besoin, le planning et les livrables sont formalisés dans un devis."],
-  ["03", "Création", "Le montage et les animations prennent forme avec des points d'étape clairs."],
+  ["03", "Création", "Le montage et les animations prennent forme. Le délai dépend de la taille du projet et figure au devis : pour un projet courant, première version sous 5 à 7 jours ouvrés après réception de tous vos fichiers."],
   ["04", "Ajustements", "Corrections selon les conditions définies dans le devis."],
   ["05", "Livraison", "Vous recevez les fichiers finaux, optimisés pour leur destination."],
 ];
@@ -49,7 +49,7 @@ const professionalOptions = [
   ["Déclinaison multi-format", "95 €", "par format supplémentaire · vertical, carré ou horizontal"],
   ["Habillage de marque", "180 €", "titres, couleurs et éléments graphiques de votre identité"],
   ["Export multi-plateformes", "inclus", "livraison adaptée aux canaux prévus au devis"],
-  ["Livraison prioritaire", "+ 35 %", "sous réserve de disponibilité"],
+  ["Livraison prioritaire", "+ 35 %", "délai raccourci, sous réserve de disponibilité"],
 ];
 
 const options = [
@@ -66,7 +66,7 @@ const options = [
   ["Animation 2D personnalisée", "420 €", "séquence courte"],
   ["Animation 3D de base", "450 €", "brief précis · une version livrée · logo, texte ou objet simple"],
   ["Remise des fichiers sources", "180 €", "si techniquement possible et prévu"],
-  ["Livraison prioritaire", "+ 35 %", "sous réserve de disponibilité"],
+  ["Livraison prioritaire", "+ 35 %", "délai raccourci, sous réserve de disponibilité"],
 ];
 
 export function SiteExperience({ focus }: { focus?: string } = {}) {
@@ -143,6 +143,17 @@ export function SiteExperience({ focus }: { focus?: string } = {}) {
           <article><h4>Tarif à la journée — 280 € TTC</h4><p>8 heures de travail consacrées à votre projet.</p></article>
         </div>
         <p className="time-offers-terms">Le contenu de la prestation et les livrables sont définis ensemble avant réservation. Le dérushage, le montage, les ajustements et les exports sont décomptés du temps réservé. Ces formules correspondent à un temps de travail, sans garantie de finalisation complète du projet dans ce créneau. Tout dépassement fait l’objet de votre accord préalable et d’un devis complémentaire.</p>
+        <a className="button button-primary" href="/devis">Demander un devis</a>
+      </section>
+      <section className="time-offers podcast-offers" id="podcast" aria-labelledby="podcast-offers-title">
+        <div className="option-intro"><p className="kicker">MONTAGE DE PODCAST VIDÉO</p><h3 id="podcast-offers-title">Votre podcast filmé, prêt à publier</h3><p>Pour les podcasts et émissions filmés : un épisode propre et rythmé pour YouTube, et des extraits verticaux pour faire connaître chaque épisode sur YouTube Shorts, Instagram Reels et TikTok.</p></div>
+        <div className="time-offers-grid">
+          <article><h4>Épisode — 250 € TTC</h4><p>Jusqu’à 60 min de rushes · 1 à 3 caméras synchronisées · coupes des blancs et des hésitations · son nettoyé et nivelé · intro et fin avec votre logo (fourni par vos soins) · 1 export horizontal 16:9.</p></article>
+          <article><h4>Épisode + 3 extraits — 350 € TTC</h4><p>L’épisode complet, plus 3 extraits verticaux de 30 à 60 secondes, sous-titrés, prêts pour les réseaux sociaux.</p></article>
+          <article><h4>Extrait supplémentaire — 35 € TTC</h4><p>Un extrait vertical de 30 à 60 secondes, sous-titré, tiré de votre épisode.</p></article>
+          <article><h4>Podcast mensuel — 1 250 € TTC / mois</h4><p>4 épisodes et 12 extraits par mois · économisez 150 €/mois par rapport à 4 formules Épisode + 3 extraits (1 400 €).</p></article>
+        </div>
+        <p className="time-offers-terms">Au-delà de 60 min de rushes, un devis complémentaire vous est proposé avant tout dépassement. Finitions supplémentaires au tarif des options : miniature 75 €, étalonnage avancé 190 € ; titres de chapitres animés sur devis. Formule mensuelle : payée au début de chaque période, sans engagement, avec les mêmes règles de suivi et de report que les collaborations régulières.</p>
         <a className="button button-primary" href="/devis">Demander un devis</a>
       </section>
       {audience === "professionnel" && <section className="time-offers monthly-offers" aria-labelledby="monthly-offers-title">

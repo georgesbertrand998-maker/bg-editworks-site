@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Le studio — Bertrand, monteur vidéo | BG EDITWORKS",
-  description: "Je m'appelle Bertrand : 20 ans en cuisine gastronomique en Europe, aujourd'hui monteur vidéo et motion designer. Un seul interlocuteur, en français, anglais ou allemand.",
+  description: "Je m'appelle Bertrand : près de vingt ans en cuisine gastronomique en Europe, aujourd'hui monteur vidéo et motion designer. Un seul interlocuteur, en français, anglais ou allemand.",
 };
 
 const css = `
@@ -39,10 +39,11 @@ export default function StudioPage() {
       <div className="studio-text">
         <p className="kicker">LE STUDIO</p>
         <h1>Je m’appelle<br/><em>Bertrand.</em></h1>
-        <p className="studio-hook">20 ans en cuisine gastronomique. Aujourd’hui, je monte vos vidéos avec la même exigence.</p>
+        <p className="studio-hook">Près de vingt ans en cuisine gastronomique. Aujourd’hui, je monte vos vidéos avec la même exigence.</p>
         <p>Derrière BG EDITWORKS, il n’y a pas d’agence : c’est moi qui monte chacune de vos vidéos, du premier échange à la livraison.</p>
-        <p>Le montage vidéo est ma reconversion professionnelle, après 20 ans dans la restauration gastronomique, comme cuisinier puis chef, en Angleterre, au Luxembourg et pendant 13 ans en Allemagne, près de Francfort. J’en garde la rigueur, le sens du timing et l’exigence du détail, que je mets aujourd’hui au service de vos projets.</p>
+        <p>Le montage vidéo est ma reconversion professionnelle, au terme de près de vingt ans dans la restauration gastronomique, comme cuisinier puis chef, en Angleterre, au Luxembourg et pendant 13 ans en Allemagne, près de Francfort. J’en garde la rigueur, le sens du timing et l’exigence du détail, que je mets aujourd’hui au service de vos projets.</p>
         <p>Je travaille sur Premiere Pro et After Effects, à distance, pour des clients en France et en Europe. Vous pouvez échanger avec moi en français, en anglais ou en allemand.</p>
+        <p>Je suis certifié « Monter des vidéos professionnelles et optimisées avec de l’animation 2D » (RS7300, SKMG STUDIO, novembre 2026).</p>
         <p><strong>Avec moi, vous avez un seul interlocuteur.</strong> Vous me parlez directement, sans intermédiaire, et chaque retour est pris en compte.</p>
         <ul className="studio-list">
           <li>Un devis clair avant de commencer</li>
