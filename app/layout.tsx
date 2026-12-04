@@ -37,6 +37,7 @@ const structuredData = {
       email: "bgeditworks@gmail.com",
       description: "Studio indépendant de montage vidéo et de motion design : vidéos YouTube, Shorts, Reels, TikTok, podcasts vidéo, vidéos d’entreprise, sous-titrage, étalonnage, nettoyage audio et animation de logo.",
       founder: { "@id": "https://bgeditworks.fr/#bertrand" },
+      sameAs: ["https://www.instagram.com/bgeditworks/", "https://www.tiktok.com/@bgeditworks", "https://www.youtube.com/@bgeditworks"],
       address: { "@type": "PostalAddress", addressLocality: "Cosne-Cours-sur-Loire", postalCode: "58200", addressRegion: "Bourgogne-Franche-Comté", addressCountry: "FR" },
       areaServed: [
         { "@type": "City", name: "Cosne-Cours-sur-Loire" },
@@ -59,6 +60,7 @@ const structuredData = {
       jobTitle: "Monteur vidéo et motion designer",
       url: "https://bgeditworks.fr/a-propos",
       worksFor: { "@id": "https://bgeditworks.fr/#entreprise" },
+      sameAs: ["https://www.linkedin.com/in/bertrand-georges-1a3ab642b", "https://www.malt.fr/profile/bertrandgeorges1"],
       knowsAbout: ["Montage vidéo", "Motion design", "Adobe Premiere Pro", "Adobe After Effects", "Formats courts", "Étalonnage"],
     },
     { "@type": "WebSite", "@id": "https://bgeditworks.fr/#site", url: "https://bgeditworks.fr/", name: "BG EDITWORKS", inLanguage: "fr-FR", publisher: { "@id": "https://bgeditworks.fr/#entreprise" } },
