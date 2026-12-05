@@ -101,7 +101,7 @@ export function ServicesFaq() { return <Faq items={servicesFaq} />; }
 
 const nievreFaq: [string, React.ReactNode][] = [
   ["Y a-t-il un monteur vidéo à Cosne-Cours-sur-Loire ?", "Oui : BG EDITWORKS, le studio de Bertrand Georges, est installé à Cosne-Cours-sur-Loire et propose du montage vidéo, des formats courts et du motion design, à distance."],
-  ["Faites-vous le tournage ?", "Non : je suis spécialisé dans le montage et l’animation, à partir de vos images. Un téléphone récent suffit souvent."],
+  ["Faites-vous le tournage ?", "Non : je suis spécialisé dans le montage et l’animation, à partir de vos images."],
   ["Travaillez-vous avec des entreprises hors de la Nièvre ?", "Oui : tout se fait à distance, en France et dans tous les pays où l’on parle français, anglais ou allemand."],
   ["Combien coûte une vidéo pour les réseaux sociaux ?", <>Cela dépend de la durée et des finitions demandées. Les tarifs sont affichés sur la <a href="/offres">page Offres</a> (à partir de 40 € de l’heure, 2 heures minimum) et le <a href="/devis">devis en ligne</a> vous aide à chiffrer votre projet.</>],
   ["En combien de temps puis-je avoir ma vidéo ?", "Le délai dépend de la durée et de la complexité du projet ; il est fixé avec vous dans le devis, avant le démarrage."],
@@ -112,8 +112,8 @@ export function NievreContent() {
     <section className="section local-page">
       <div className="local-block">
         <h2>Un monteur vidéo de la Nièvre, qui travaille à distance</h2>
-        <p>Tous mes projets se font à distance : vous filmez (avec un téléphone récent, c’est souvent suffisant), vous m’envoyez vos fichiers par un lien de transfert, et je vous renvoie un premier montage à commenter. Pas besoin de vous déplacer.</p>
-        <p>Que vous soyez à Cosne-Cours-sur-Loire, à Pouilly-sur-Loire, à La Charité-sur-Loire, à Nevers, ailleurs en France ou dans un autre pays francophone ou anglophone, tout se fait simplement : un échange par téléphone ou par message pour comprendre votre projet, puis l’envoi de vos fichiers.</p>
+        <p>Tous mes projets se font à distance : vous m’envoyez vos fichiers par un lien de transfert, et je vous renvoie un premier montage à commenter. Pas besoin de vous déplacer.</p>
+        <p>Que vous soyez à Cosne-Cours-sur-Loire, à Pouilly-sur-Loire, à La Charité-sur-Loire, à Nevers, ailleurs en France ou dans un autre pays francophone, anglophone ou germanophone, tout se fait simplement : un échange par téléphone ou par message pour comprendre votre projet, puis l’envoi de vos fichiers.</p>
       </div>
       <div className="local-block">
         <h2>Ce que je fais pour les entreprises de la Nièvre</h2>
