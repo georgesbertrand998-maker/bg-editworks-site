@@ -74,6 +74,7 @@ const options = [
 ];
 
 const frenchEquivalent: Record<string, string> = { home: "/", services: "/services", pricing: "/offres", options: "/options", portfolio: "/portfolio", process: "/methode" };
+const germanEquivalent: Record<string, string> = { home: "/de", services: "/de/leistungen", pricing: "/de/preise", options: "/de/optionen", portfolio: "/de/portfolio", process: "/de/ablauf" };
 
 export function SiteExperienceEn({ page }: { page?: PageKeyEn } = {}) {
   const home = !page;
@@ -101,7 +102,7 @@ export function SiteExperienceEn({ page }: { page?: PageKeyEn } = {}) {
       <button ref={menuButton} className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="main-navigation" aria-label={menuOpen ? "Close the menu" : "Open the menu"}><i/><i/></button>
       <nav id="main-navigation" className={menuOpen ? "open" : ""} aria-label="Main navigation">
         <a onClick={close} href="/en/services">Services</a><a onClick={close} href="/en/pricing">Rates</a><a onClick={close} href="/en/options">Add-ons</a><a onClick={close} href="/en/portfolio">Portfolio</a><a onClick={close} href="/en/process">Process</a><a onClick={close} href="/en/about">About</a>
-        <a onClick={close} href={frenchEquivalent[page ?? "home"]} hrefLang="fr" lang="fr" aria-label="Version française">FR</a><a onClick={close} className="nav-cta" href={QUOTE_MAILTO}>Request a quote</a>
+        <a onClick={close} href={frenchEquivalent[page ?? "home"]} hrefLang="fr" lang="fr" aria-label="Version française">FR</a><a onClick={close} href={germanEquivalent[page ?? "home"]} hrefLang="de" lang="de" aria-label="Deutsche Version">DE</a><a onClick={close} className="nav-cta" href={QUOTE_MAILTO}>Request a quote</a>
       </nav>
     </header>
 
@@ -211,7 +212,7 @@ export function SiteExperienceEn({ page }: { page?: PageKeyEn } = {}) {
     {home && <>
     <section className="studio" id="studio">
       <div className="studio-visual" aria-hidden="true"><div className="monitor"><span>BG</span><i/><i/><i/></div><div className="desk"/></div>
-      <div className="studio-copy" data-reveal><p className="kicker">05 — THE STUDIO</p><h2>One person.<br/><em>One vision.</em></h2><p>BG EDITWORKS is an independent studio: your project is handled from start to finish by one person, with direct communication and constant care.</p><p>The flexibility of a freelancer, with a structured method and professional standards. Based in France, working remotely with clients in France and in all French- and English-speaking countries.</p><a className="text-link" href="/en/about">MEET THE STUDIO <span>→</span></a></div>
+      <div className="studio-copy" data-reveal><p className="kicker">05 — THE STUDIO</p><h2>One person.<br/><em>One vision.</em></h2><p>BG EDITWORKS is an independent studio: your project is handled from start to finish by one person, with direct communication and constant care.</p><p>The flexibility of a freelancer, with a structured method and professional standards. Based in France, working remotely with clients in France and in all French-, English- and German-speaking countries.</p><a className="text-link" href="/en/about">MEET THE STUDIO <span>→</span></a></div>
     </section>
 
     <section className="section client-feedback" id="client-reviews" aria-labelledby="client-reviews-title">
@@ -227,9 +228,9 @@ export function SiteExperienceEn({ page }: { page?: PageKeyEn } = {}) {
     <section className="contact" id="contact">
       <p className="kicker" data-reveal>06 — CONTACT</p><h2 data-reveal>YOUR NEXT FILM<br/>STARTS <em>HERE.</em></h2>
       <div className="contact-row" data-reveal><div className="contact-details"><a className="phone" href="tel:+33614422782">+33 6 14 42 27 82 <span>↗</span></a><a className="email" href="mailto:bgeditworks@gmail.com">bgeditworks@gmail.com <span>↗</span></a></div><div className="contact-actions"><a className="button button-primary" href={QUOTE_MAILTO}>Request a quote</a><a className="button button-ghost" href="tel:+33614422782">Call the studio</a></div></div>
-      <p className="contact-note">Remote collaboration · France and all French- and English-speaking countries · in English and French</p>
+      <p className="contact-note">Remote collaboration · France and all French-, English- and German-speaking countries · in English, French and German</p>
     </section>
 
-    <footer><a className="brand" href="/en"><span>BG</span><b>EDITWORKS</b></a><p>Independent post-production studio<br/>Editing · Motion design · 2D and 3D animation<br/><a href="mailto:bgeditworks@gmail.com">bgeditworks@gmail.com</a></p><div><a href="/en/services">Services</a><a href="/en/pricing">Rates</a><a href="/en/options">Add-ons</a><a href="/en/portfolio">Portfolio</a><a href="/en/process">Process</a><a href="/en/about">About</a><a href="/en#contact">Contact</a><a href={frenchEquivalent[page ?? "home"]} hrefLang="fr" lang="fr">Version française</a><a href="/mentions-legales">Legal notice (in French)</a><a href="/conditions-de-vente">Terms of sale (in French)</a><a href="/politique-de-confidentialite">Privacy policy (in French)</a></div><small>© 2026 Bertrand Paul Emmanuel GEORGES EI — BG EDITWORKS</small></footer>
+    <footer><a className="brand" href="/en"><span>BG</span><b>EDITWORKS</b></a><p>Independent post-production studio<br/>Editing · Motion design · 2D and 3D animation<br/><a href="mailto:bgeditworks@gmail.com">bgeditworks@gmail.com</a></p><div><a href="/en/services">Services</a><a href="/en/pricing">Rates</a><a href="/en/options">Add-ons</a><a href="/en/portfolio">Portfolio</a><a href="/en/process">Process</a><a href="/en/about">About</a><a href="/en#contact">Contact</a><a href={frenchEquivalent[page ?? "home"]} hrefLang="fr" lang="fr">Version française</a><a href={germanEquivalent[page ?? "home"]} hrefLang="de" lang="de">Deutsche Version</a><a href="/mentions-legales">Legal notice (in French)</a><a href="/conditions-de-vente">Terms of sale (in French)</a><a href="/politique-de-confidentialite">Privacy policy (in French)</a></div><small>© 2026 Bertrand Paul Emmanuel GEORGES EI — BG EDITWORKS</small></footer>
   </main>;
 }

@@ -53,7 +53,7 @@ const structuredData = {
         { "@type": "AdministrativeArea", name: "Nièvre" },
         { "@type": "AdministrativeArea", name: "Bourgogne-Franche-Comté" },
         { "@type": "Country", name: "France" },
-        { "@type": "Place", name: "Pays francophones et anglophones" },
+        { "@type": "Place", name: "Pays francophones, anglophones et germanophones" },
       ],
       knowsLanguage: ["fr", "en", "de"],
       hasOfferCatalog: {
@@ -83,7 +83,23 @@ const englishGraph = structuredData["@graph"].map((node) => {
   return node;
 });
 
-export function StructuredData({ lang }: { lang: "fr" | "en" }) {
-  const data = lang === "en" ? { ...structuredData, "@graph": englishGraph } : structuredData;
+const germanGraph = structuredData["@graph"].map((node) => {
+  if (node["@type"] === "WebSite") return { ...node, "@id": "https://bgeditworks.fr/de#site", url: "https://bgeditworks.fr/de", inLanguage: "de" };
+  if (node["@type"] === "Person") return { ...node, jobTitle: "Videoeditor und Motion Designer", url: "https://bgeditworks.fr/de/ueber-mich" };
+  if (node["@type"] === "ProfessionalService") return { ...node, description: "Unabhängiges Studio für Videoschnitt und Motion Design: YouTube-Videos, Shorts, Reels, TikTok, Videopodcasts, Unternehmensvideos, Untertitel, Farbkorrektur, Tonbearbeitung, 2D-Animation und 3D-Logoanimation." };
+  return node;
+});
+
+export const germanMetadata: Metadata = {
+  ...frenchMetadata,
+  title: "BG EDITWORKS — Studio für Videoschnitt und Motion Design",
+  description: "Videoschnitt, Motion Design, 2D- und 3D-Animation. Unabhängiges Postproduktionsstudio, das aus der Ferne arbeitet.",
+  keywords: ["Videoschnitt", "Videoeditor", "Cutter", "Motion Design", "2D-Animation", "3D-Animation", "Postproduktion", "Premiere Pro", "After Effects"],
+  openGraph: { ...frenchMetadata.openGraph, locale: "de_DE", title: "BG EDITWORKS — Studio für Videoschnitt und Motion Design", description: "Videoschnitt, Motion Design, 2D- und 3D-Animation für Unternehmen, Marken und Creator." },
+  twitter: { ...frenchMetadata.twitter, title: "BG EDITWORKS — Studio für Videoschnitt und Motion Design", description: "Videoschnitt, Motion Design, 2D- und 3D-Animation aus der Ferne." },
+};
+
+export function StructuredData({ lang }: { lang: "fr" | "en" | "de" }) {
+  const data = lang === "en" ? { ...structuredData, "@graph": englishGraph } : lang === "de" ? { ...structuredData, "@graph": germanGraph } : structuredData;
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }

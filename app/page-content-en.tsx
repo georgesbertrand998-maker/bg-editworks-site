@@ -76,7 +76,7 @@ const processFaq: [string, React.ReactNode][] = [
   ["How long does delivery take?", "It depends on the length and complexity of the project; the timeframe is agreed with you in the quote, before work begins."],
   ["Are revisions included?", "Yes, revisions are set out in the quote. You comment on the first edit, I adjust it, then I deliver the final version."],
   ["Can you deliver the same video in landscape and portrait?", "Yes, as an add-on (€95 per extra format). I prepare 16:9 versions for YouTube and 9:16 versions for Shorts, Reels and TikTok, reframing each shot so the subject stays clear."],
-  ["Do you only work in France?", "No. I am based in Cosne-Cours-sur-Loire, in France, but everything is done remotely: I work with clients in France and in all French- and English-speaking countries."],
+  ["Do you only work in France?", "No. I am based in Cosne-Cours-sur-Loire, in France, but everything is done remotely: I work with clients in France and in all French-, English- and German-speaking countries."],
 ];
 
 export function ProcessFaqEn() { return <FaqEn items={processFaq} />; }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "../../seo";
 
-export const metadata: Metadata = pageMetadata("/a-propos", "Bertrand Georges, monteur vidéo dans la Nièvre | BG EDITWORKS", "Près de vingt ans en cuisine gastronomique, aujourd’hui monteur vidéo et motion designer. Un seul interlocuteur, en français, anglais ou allemand.", { fr: "/a-propos", en: "/en/about" });
+export const metadata: Metadata = pageMetadata("/a-propos", "Bertrand Georges, monteur vidéo dans la Nièvre | BG EDITWORKS", "Près de vingt ans en cuisine gastronomique, aujourd’hui monteur vidéo et motion designer. Un seul interlocuteur, en français, anglais ou allemand.", { fr: "/a-propos", en: "/en/about", de: "/de/ueber-mich" });
 
 const css = `
 .studio-page{min-height:100vh;background:#0b0b0c;color:#ece9e6}
@@ -29,7 +29,7 @@ export default function StudioPage() {
     <style>{css}</style>
     <header className="legal-nav">
       <Link className="brand" href="/"><span>BG</span><b>EDITWORKS</b></Link>
-      <span className="studio-nav-links"><a className="legal-back" href="/en/about" hrefLang="en" lang="en">English</a> <Link className="legal-back" href="/">← Retour au site</Link></span>
+      <span className="studio-nav-links"><a className="legal-back" href="/en/about" hrefLang="en" lang="en">English</a> <a className="legal-back" href="/de/ueber-mich" hrefLang="de" lang="de">Deutsch</a> <Link className="legal-back" href="/">← Retour au site</Link></span>
     </header>
 
     <section className="studio-wrap">
@@ -40,7 +40,7 @@ export default function StudioPage() {
         <p className="studio-hook">Près de vingt ans en cuisine gastronomique. Aujourd’hui, je monte vos vidéos avec la même exigence.</p>
         <p>Derrière BG EDITWORKS, il n’y a pas d’agence : c’est moi qui monte chacune de vos vidéos, du premier échange à la livraison.</p>
         <p>Le montage vidéo est ma reconversion professionnelle, au terme de près de vingt ans dans la restauration gastronomique, comme cuisinier puis chef, en Angleterre, au Luxembourg et pendant 13 ans en Allemagne, près de Francfort. J’en garde la rigueur, le sens du timing et l’exigence du détail, que je mets aujourd’hui au service de vos projets.</p>
-        <p>Je travaille sur Premiere Pro et After Effects, et sur Blender pour la 3D, à distance, pour des clients en France et dans tous les pays où l’on parle français ou anglais. Vous pouvez échanger avec moi en français, en anglais ou en allemand.</p>
+        <p>Je travaille sur Premiere Pro et After Effects, et sur Blender pour la 3D, à distance, pour des clients en France et dans tous les pays où l’on parle français, anglais ou allemand. Vous pouvez échanger avec moi en français, en anglais ou en allemand.</p>
         <p>Je suis certifié « Monter des vidéos professionnelles et optimisées avec de l’animation 2D » (RS7300, SKMG STUDIO, novembre 2026).</p>
         <p><strong>Avec moi, vous avez un seul interlocuteur.</strong> Vous me parlez directement, sans intermédiaire, et chaque retour est pris en compte.</p>
         <ul className="studio-list">

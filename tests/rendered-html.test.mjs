@@ -122,3 +122,54 @@ test("unknown pages return a French 404 page", async () => {
   assert.match(html, /<html[^>]*lang="fr"/);
   assert.ok(html.includes("hors champ"), "custom 404 content");
 });
+
+const germanPages = [
+  { path: "/de", own: "Jeder Schnitt, jede Bewegung", fr: "/", en: "/en" },
+  { path: "/de/leistungen", own: "Jeder Blickwinkel", fr: "/services", en: "/en/services" },
+  { path: "/de/preise", own: "Wählen Sie", fr: "/offres", en: "/en/pricing" },
+  { path: "/de/optionen", own: "Ergänzen Sie Ihren Schnitt.", fr: "/options", en: "/en/options" },
+  { path: "/de/portfolio", own: "Sechs animierte Identitäten", fr: "/portfolio", en: "/en/portfolio" },
+  { path: "/de/ablauf", own: "Einfach. Klar.", fr: "/methode", en: "/en/process" },
+  { path: "/de/ueber-mich", own: "Ich heiße", fr: "/a-propos", en: "/en/about" },
+];
+const foreignLeftovers = [...frenchLeftovers, "Request a quote", "See the", "FROM", "Open the menu", "Main navigation", "Your browser", "Back to the site", "Choose your", "Nearly twenty", "über zwanzig", "mehr als zwanzig", "Sterne", "Michelin", "Videokonferenz", "Werktage"];
+
+for (const { path, own, fr, en } of germanPages) {
+  test(`${path} is a complete German page`, async () => {
+    const response = await render(path);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1, "exactly one <h1>");
+    assert.match(html, /<html[^>]*lang="de"/, "the document itself must be declared in German");
+    assert.ok(html.includes(own), `missing own text: ${own}`);
+    const canonical = html.match(/<link[^>]*rel="canonical"[^>]*>/)?.[0] ?? "";
+    assert.ok(canonical.includes(`href="https://bgeditworks.fr${path}"`), `canonical: ${canonical}`);
+    for (const code of ["fr", "en", "de", "x-default"]) assert.match(html, new RegExp(`<link[^>]*(hrefLang|hreflang)="${code}"`), `hreflang ${code} on ${path}`);
+    const visible = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "");
+    for (const word of foreignLeftovers) assert.ok(!visible.includes(word), `${path} still contains foreign text: ${word}`);
+  });
+  test(`${fr} and ${en} link to the German version ${path}`, async () => {
+    for (const other of [fr, en]) {
+      const html = await (await render(other)).text();
+      assert.ok(html.includes(`https://bgeditworks.fr${path}"`), `hreflang de on ${other}`);
+      assert.ok(html.includes(`href="${path}"`), `language link on ${other}`);
+    }
+  });
+}
+
+function germanAmounts(html) {
+  const text = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").replace(/&nbsp;| | /g, " ");
+  return [...new Set([...text.matchAll(/(\d[\d.]*)\s*€/g)].map(m => m[1].replace(/\./g, "").replace(/^0+(?=\d)/, "")))].sort((a, b) => a - b);
+}
+
+test("German and French prices are identical", async () => {
+  const fr = amounts(await (await render("/offres")).text() + await (await render("/options")).text(), false);
+  const de = germanAmounts(await (await render("/de/preise")).text() + await (await render("/de/optionen")).text());
+  assert.deepEqual(de, fr);
+});
+
+test("sitemap lists the German pages", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const xml = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
+  for (const { path } of germanPages) assert.ok(xml.includes(`https://bgeditworks.fr${path}<`), path);
+});

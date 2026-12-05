@@ -55,7 +55,7 @@ const intros: Record<PageKey, Intro> = {
     paragraphs: [
       "Je m’appelle Bertrand Georges et je dirige BG EDITWORKS, un studio indépendant de montage vidéo et de motion design installé à Cosne-Cours-sur-Loire. J’aide les entreprises, les artisans, les commerçants, les créateurs et les formateurs à transformer leurs images en vidéos claires, rythmées et prêtes à publier, que ce soit pour YouTube, Instagram, TikTok, LinkedIn ou un site internet.",
       "Avant le montage, j’ai passé près de vingt ans en cuisine. J’y ai appris la précision, le respect des délais et le goût du travail bien fini. C’est exactement ce que j’applique aujourd’hui à vos vidéos.",
-      "Je suis installé dans la Nièvre, mais je ne travaille pas que dans la Nièvre : tout se fait à distance, pour des clients en France et dans tous les pays où l’on parle français ou anglais.",
+      "Je suis installé dans la Nièvre, mais je ne travaille pas que dans la Nièvre : tout se fait à distance, pour des clients en France et dans tous les pays où l’on parle français, anglais ou allemand.",
     ],
     links: [["Faire mon devis", "/devis"], ["Voir le portfolio", "/portfolio"]],
   },
@@ -76,7 +76,7 @@ const methodFaq: [string, React.ReactNode][] = [
   ["Quel est le délai de livraison ?", "Le délai dépend de la durée et de la complexité du projet ; il est fixé avec vous dans le devis, avant le démarrage."],
   ["Des corrections sont-elles prévues ?", "Oui, les corrections sont prévues dans le devis. Vous commentez le premier montage, je l’ajuste, puis je livre la version finale."],
   ["Pouvez-vous livrer une même vidéo en horizontal et en vertical ?", "Oui, en option (95 € par format supplémentaire). Je prépare les versions 16:9 pour YouTube et 9:16 pour Shorts, Reels et TikTok, en recadrant chaque plan pour que le sujet reste lisible."],
-  ["Travaillez-vous uniquement dans la Nièvre ?", <>Non. Je suis <a href="/monteur-video-nievre">monteur vidéo à Cosne-Cours-sur-Loire</a>, mais tout se fait à distance : je travaille pour des clients en France et dans tous les pays où l’on parle français ou anglais.</>],
+  ["Travaillez-vous uniquement dans la Nièvre ?", <>Non. Je suis <a href="/monteur-video-nievre">monteur vidéo à Cosne-Cours-sur-Loire</a>, mais tout se fait à distance : je travaille pour des clients en France et dans tous les pays où l’on parle français, anglais ou allemand.</>],
 ];
 
 export function Faq({ items, title = "Questions fréquentes" }: { items: [string, React.ReactNode][]; title?: string }) {
@@ -102,7 +102,7 @@ export function ServicesFaq() { return <Faq items={servicesFaq} />; }
 const nievreFaq: [string, React.ReactNode][] = [
   ["Y a-t-il un monteur vidéo à Cosne-Cours-sur-Loire ?", "Oui : BG EDITWORKS, le studio de Bertrand Georges, est installé à Cosne-Cours-sur-Loire et propose du montage vidéo, des formats courts et du motion design, à distance."],
   ["Faites-vous le tournage ?", "Non : je suis spécialisé dans le montage et l’animation, à partir de vos images. Un téléphone récent suffit souvent."],
-  ["Travaillez-vous avec des entreprises hors de la Nièvre ?", "Oui : tout se fait à distance, en France et dans tous les pays où l’on parle français ou anglais."],
+  ["Travaillez-vous avec des entreprises hors de la Nièvre ?", "Oui : tout se fait à distance, en France et dans tous les pays où l’on parle français, anglais ou allemand."],
   ["Combien coûte une vidéo pour les réseaux sociaux ?", <>Cela dépend de la durée et des finitions demandées. Les tarifs sont affichés sur la <a href="/offres">page Offres</a> (à partir de 40 € de l’heure, 2 heures minimum) et le <a href="/devis">devis en ligne</a> vous aide à chiffrer votre projet.</>],
   ["En combien de temps puis-je avoir ma vidéo ?", "Le délai dépend de la durée et de la complexité du projet ; il est fixé avec vous dans le devis, avant le démarrage."],
 ];

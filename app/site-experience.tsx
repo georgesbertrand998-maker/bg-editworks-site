@@ -74,6 +74,7 @@ const options = [
 ];
 
 const englishEquivalent: Record<string, string> = { home: "/en", services: "/en/services", offres: "/en/pricing", options: "/en/options", portfolio: "/en/portfolio", methode: "/en/process", nievre: "/en" };
+const germanEquivalent: Record<string, string> = { home: "/de", services: "/de/leistungen", offres: "/de/preise", options: "/de/optionen", portfolio: "/de/portfolio", methode: "/de/ablauf", nievre: "/de" };
 
 export function SiteExperience({ page }: { page?: PageKey } = {}) {
   const home = !page;
@@ -102,7 +103,7 @@ export function SiteExperience({ page }: { page?: PageKey } = {}) {
       <button ref={menuButton} className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="navigation-principale" aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}><i/><i/></button>
       <nav id="navigation-principale" className={menuOpen ? "open" : ""} aria-label="Navigation principale">
         <a onClick={close} href="/services">Services</a><a onClick={close} href="/offres">Offres & tarifs</a><a onClick={close} href="/options">Options</a><a onClick={close} href="/portfolio">Portfolio</a><a onClick={close} href="/methode">Méthode</a><a onClick={close} href="/a-propos">Le studio</a>
-        <a onClick={close} href="/feedback">Avis clients</a><a onClick={close} href={englishEquivalent[page ?? "home"]} hrefLang="en" lang="en" aria-label="English version">EN</a><a onClick={close} className="nav-cta" href="/devis">Devis en ligne</a>
+        <a onClick={close} href="/feedback">Avis clients</a><a onClick={close} href={englishEquivalent[page ?? "home"]} hrefLang="en" lang="en" aria-label="English version">EN</a><a onClick={close} href={germanEquivalent[page ?? "home"]} hrefLang="de" lang="de" aria-label="Deutsche Version">DE</a><a onClick={close} className="nav-cta" href="/devis">Devis en ligne</a>
       </nav>
     </header>
 
@@ -229,9 +230,9 @@ export function SiteExperience({ page }: { page?: PageKey } = {}) {
     {page !== "nievre" && <section className="contact" id="contact">
       <p className="kicker" data-reveal>06 — CONTACT</p><h2 data-reveal>VOTRE PROCHAIN FILM<br/>COMMENCE <em>ICI.</em></h2>
       <div className="contact-row" data-reveal><div className="contact-details"><a className="phone" href="tel:+33614422782">06 14 42 27 82 <span>↗</span></a><a className="email" href="mailto:bgeditworks@gmail.com">bgeditworks@gmail.com <span>↗</span></a></div><div className="contact-actions"><a className="button button-primary" href="/devis">Devis en ligne</a><a className="button button-ghost" href="tel:+33614422782">Appeler le studio</a></div></div>
-      <p className="contact-note">Disponible pour des collaborations à distance · France et pays francophones et anglophones · en français et en anglais</p>
+      <p className="contact-note">Disponible pour des collaborations à distance · France et pays francophones, anglophones et germanophones · en français, en anglais et en allemand</p>
     </section>}
 
-    <footer><a className="brand" href="/"><span>BG</span><b>EDITWORKS</b></a><p>Studio indépendant de post-production<br/>Montage · Motion Design · Animation 2D et 3D<br/><a href="mailto:bgeditworks@gmail.com">bgeditworks@gmail.com</a></p><div><a href="/services">Services</a><a href="/offres">Particuliers</a><a href="/offres">Professionnels</a><a href="/options">Options</a><a href="/devis">Devis en ligne</a><a href="/#contact">Contact</a><a href="/feedback">Avis clients</a><a href="/monteur-video-nievre">Monteur vidéo dans la Nièvre</a><a href="/en" hrefLang="en" lang="en">English version</a><a href="/mentions-legales">Mentions légales</a></div><small>© 2026 Bertrand Paul Emmanuel GEORGES EI — BG EDITWORKS</small></footer>
+    <footer><a className="brand" href="/"><span>BG</span><b>EDITWORKS</b></a><p>Studio indépendant de post-production<br/>Montage · Motion Design · Animation 2D et 3D<br/><a href="mailto:bgeditworks@gmail.com">bgeditworks@gmail.com</a></p><div><a href="/services">Services</a><a href="/offres">Particuliers</a><a href="/offres">Professionnels</a><a href="/options">Options</a><a href="/devis">Devis en ligne</a><a href="/#contact">Contact</a><a href="/feedback">Avis clients</a><a href="/monteur-video-nievre">Monteur vidéo dans la Nièvre</a><a href={englishEquivalent[page ?? "home"]} hrefLang="en" lang="en">English version</a><a href={germanEquivalent[page ?? "home"]} hrefLang="de" lang="de">Deutsche Version</a><a href="/mentions-legales">Mentions légales</a></div><small>© 2026 Bertrand Paul Emmanuel GEORGES EI — BG EDITWORKS</small></footer>
   </main>;
 }
