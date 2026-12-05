@@ -14,9 +14,9 @@ async function render(pathname) {
 }
 
 const routes = [
-  ["/", "Chaque image"],
+  ["/", "Chaque coupe, chaque mouvement"],
   ["/services", "Vos rushes"],
-  ["/devis", "première estimation"],
+  ["/devis", "Construisez votre"],
   ["/conditions-de-vente", "Conditions de"],
   ["/mentions-legales", "Mentions"],
   ["/politique-de-confidentialite", "confidentialité"],
