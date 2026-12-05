@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { type PageKey, PageIntro, MethodFaq, NievreContent, ServicesFaq } from "./page-content";
 
 const services = [
   { n: "01", title: "Montage vidéo", tool: "Premiere Pro", image: "/process-ajustements.webp", position: "center", text: "Interviews, podcasts filmés, contenus de marque, formats YouTube et réseaux sociaux : un montage précis, rythmé et pensé pour votre audience." },
@@ -69,7 +70,9 @@ const options = [
   ["Livraison prioritaire", "+ 35 %", "délai raccourci, sous réserve de disponibilité"],
 ];
 
-export function SiteExperience({ focus }: { focus?: string } = {}) {
+export function SiteExperience({ page }: { page?: PageKey } = {}) {
+  const home = !page;
+  const show = (name: PageKey) => home || page === name;
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const [audience, setAudience] = useState<keyof typeof packagesByAudience>("professionnel");
@@ -79,26 +82,16 @@ export function SiteExperience({ focus }: { focus?: string } = {}) {
     const observer = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting && e.target.classList.add("is-visible")), { threshold: .12 });
     items.forEach(item => observer.observe(item));
     return () => observer.disconnect();
-  }, [focus, audience]);
-  useEffect(() => {
-    if (!focus) return;
-    const timer = window.setTimeout(() => document.getElementById(focus)?.scrollIntoView({ behavior: "smooth", block: "start" }), 40);
-    return () => window.clearTimeout(timer);
-  }, [focus]);
+  }, [page, audience]);
 
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape" && menuOpen) { setMenuOpen(false); menuButton.current?.focus(); } };
     document.addEventListener("keydown", closeOnEscape);
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, [menuOpen]);
-  const HeroLabel = focus ? "p" : "h1";
-  const ServicesHeading = focus === "services" ? "h1" : "h2";
-  const OffersHeading = focus === "offres" || focus === "options" ? "h1" : "h2";
-  const PortfolioHeading = focus === "portfolio" ? "h1" : "h2";
-  const MethodHeading = focus === "methode" ? "h1" : "h2";
-  const StudioHeading = focus === "studio" ? "h1" : "h2";
+  const OptionHeading = page === "options" ? "h2" : "h3";
   const close = () => setMenuOpen(false);
-  return <main className={focus ? `focus-${focus}` : undefined}>
+  return <main className={page ? `page-${page}` : undefined}>
     <header className="nav-shell">
       <a className="brand" href="/" aria-label="BG Editworks, accueil"><span>BG</span><b>EDITWORKS</b></a>
       <button ref={menuButton} className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="navigation-principale" aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}><i/><i/></button>
@@ -108,32 +101,36 @@ export function SiteExperience({ focus }: { focus?: string } = {}) {
       </nav>
     </header>
 
+    {home ? <>
     <section className="hero" id="top">
       <div className="hero-scene" aria-hidden="true"><div className="smoke smoke-a"/><div className="smoke smoke-b"/><div className="camera"><span className="reel reel-a"/><span className="reel reel-b"/><span className="camera-body"/><span className="lens"/><span className="tripod"/></div><div className="scanline"/></div>
       <div className="hero-copy">
-        <HeroLabel className="eyebrow"><span/> Monteur vidéo freelance &amp; motion designer</HeroLabel>
+        <h1 className="eyebrow"><span/> Monteur vidéo freelance &amp; motion designer</h1>
         <p className="hero-title">DONNEZ DU <em>RYTHME</em><br/>À VOS IMAGES.</p>
         <p className="hero-lead">Montage vidéo, motion design et animation 2D pour transformer vos rushes en contenus qui captent l’attention.</p>
       <div className="hero-actions"><a className="button button-primary" href="/offres">Voir les offres <span>↘</span></a><a className="button button-ghost" href="/devis">Devis en ligne</a></div>
       </div>
       <div className="hero-index" aria-hidden="true">PLAY <span>00:01:24</span></div>
-      <a className="scroll" href="/services"><span/> DÉFILER</a>
+      <a className="scroll" href="#services"><span/> DÉFILER</a>
     </section>
 
     <section className="statement" data-reveal><p>UNE IDÉE. DES RUSHES.</p><h2>UN RÉCIT QUI<br/><em>RESTE EN TÊTE.</em></h2><p className="statement-note">Chaque coupe, chaque mouvement et chaque silence servent une intention.</p></section>
+    </> : <PageIntro page={page!} />}
 
-    <section className="section services" id="services">
-      <div className="section-heading" data-reveal><p className="kicker">01 — EXPERTISE</p><ServicesHeading>Un regard complet<br/>sur vos <em>images.</em></ServicesHeading></div>
+    {show("services") && <section className="section services" id="services">
+      <div className="section-heading" data-reveal><p className="kicker">01 — EXPERTISE</p><h2>Un regard complet<br/>sur vos <em>images.</em></h2></div>
       <div className="service-list">{services.map((service) => <article key={service.n} className="service" data-reveal><div className="service-image" style={{ backgroundImage: `url(${service.image})`, backgroundPosition: service.position }} aria-hidden="true"><span>{service.n}</span></div><div className="service-title"><p>{service.tool}</p><h3>{service.title}</h3></div><p className="service-text">{service.text}</p><span className="service-arrow">↗</span></article>)}</div>
-    </section>
+      {home && <a className="text-link" href="/services">Tous les services de montage <span>→</span></a>}
+    </section>}
 
-    <section className="section pricing" id="tarifs">
-      <div className="section-heading split" id="offres" data-reveal><div><p className="kicker">02 — OFFRES & TARIFS</p><OffersHeading>{focus === "options" ? <>Options pour<br/><em>votre montage.</em></> : <>Choisissez votre<br/><em>profil.</em></>}</OffersHeading></div><p>Particulier ou professionnel : sélectionnez votre profil pour afficher les prestations adaptées. Tous les montants sont des prix de départ TTC, confirmés par un devis. TVA non applicable, art. 293 B du CGI.</p></div>
+    {(show("offres") || show("options")) && <section className="section pricing" id="tarifs">
+      {show("offres") && <>
+      <div className="section-heading split" id="offres" data-reveal><div><p className="kicker">02 — OFFRES & TARIFS</p><h2>Choisissez votre<br/><em>profil.</em></h2></div><p>Particulier ou professionnel : sélectionnez votre profil pour afficher les prestations adaptées. Tous les montants sont des prix de départ TTC, confirmés par un devis. TVA non applicable, art. 293 B du CGI.</p></div>
       <div className="audience-switch" role="tablist" aria-label="Choisir le type de client" data-reveal>
         <button role="tab" aria-selected={audience === "professionnel"} className={audience === "professionnel" ? "active" : ""} onClick={() => setAudience("professionnel")}><span>01</span> Je représente une entreprise</button>
         <button role="tab" aria-selected={audience === "particulier"} className={audience === "particulier" ? "active" : ""} onClick={() => setAudience("particulier")}><span>02</span> Je suis un particulier</button>
       </div>
-      <div className="audience-summary" data-reveal><p>{audience === "particulier" ? "Vidéos personnelles, créateurs, réseaux sociaux, souvenirs et événements — montage réalisé à partir de vos propres rushes." : "Interviews, vidéos de marque, contenus éditoriaux, campagnes et déclinaisons multi-formats — avec un cadre de production professionnel."}</p><a href="/options">Voir les options <span>↓</span></a></div>
+      <div className="audience-summary" data-reveal><p>{audience === "particulier" ? "Vidéos personnelles, créateurs, réseaux sociaux, souvenirs et événements — montage réalisé à partir de vos propres rushes." : "Interviews, vidéos de marque, contenus éditoriaux, campagnes et déclinaisons multi-formats — avec un cadre de production professionnel."}</p><a href="/options">Voir les options <span>→</span></a></div>
       <div className={`price-grid ${audience}`}>
         {packagesByAudience[audience].map((item) => <article className={item.featured ? "featured" : ""} data-reveal key={`${audience}-${item.name}`}><p className="price-tag">{item.name}</p><h3><small>À PARTIR DE · TTC</small> {item.price}</h3><p>{item.description}</p><ul>{item.details.map(detail => <li key={detail}>{detail}</li>)}</ul><a href="/devis">Construire mon devis <span>→</span></a></article>)}
       </div>
@@ -173,17 +170,22 @@ export function SiteExperience({ focus }: { focus?: string } = {}) {
         <p className="time-offers-terms"><strong>Suivi et heures non utilisées.</strong> Un récapitulatif du temps utilisé et du temps restant vous est envoyé à chaque livraison et en fin de période. Jusqu’à 25 % du volume (1, 2 ou 3 journées selon la formule) peuvent être reportés sur la période suivante uniquement ; au-delà, les heures non utilisées sont perdues et ne sont pas remboursées. Si le retard vient de BG EDITWORKS, toutes les heures sont reportées ; s’il n’y a pas de suite, elles restent utilisables un mois de plus ou vous sont remboursées. Si vos fichiers ou vos retours arrivent en retard, le temps réservé non utilisé suit cette même règle de report. Tout dépassement nécessite votre accord préalable et est facturé au tarif horaire de votre formule.</p>
         <a className="button button-primary" href="/devis?collaboration=1">Parlons de votre collaboration</a>
       </section>}
+      {home && <a className="text-link" href="/offres">Voir tous les tarifs <span>→</span></a>}
+      </>}
+      {show("options") && <>
       <div className="option-panel" id="options" data-reveal>
-        <div className="option-intro"><p className="kicker">OPTIONS À LA CARTE</p><h3>Complétez votre montage.</h3><p>Tarifs TTC indicatifs ajoutés au forfait de base. Chaque option est confirmée dans le devis avant le démarrage. TVA non applicable, art. 293 B du CGI.</p></div>
+        <div className="option-intro"><p className="kicker">OPTIONS À LA CARTE</p><OptionHeading>Complétez votre montage.</OptionHeading><p>Tarifs TTC indicatifs ajoutés au forfait de base. Chaque option est confirmée dans le devis avant le démarrage. TVA non applicable, art. 293 B du CGI.</p></div>
         <div className="option-grid">{options.filter(([name]) => name !== "Livraison prioritaire").map(([name, price, note]) => <article key={name}><div><h4>{name}</h4><p>{note}</p></div><strong><small>À PARTIR DE · TTC</small>{price}</strong></article>)}</div>
-        {audience === "professionnel" && <div className="professional-options" data-reveal><div className="option-intro"><p className="kicker">POUR LES ENTREPRISES</p><h3>Options professionnelles.</h3><p>Des compléments pour diffuser votre contenu sur plusieurs canaux et respecter votre identité de marque.</p></div><div className="option-grid">{professionalOptions.map(([name, price, note]) => <article key={name}><div><h4>{name}</h4><p>{note}</p></div><strong><small>{price === "inclus" ? "DANS LE FORFAIT · TTC" : "À PARTIR DE · TTC"}</small>{price}</strong></article>)}</div></div>}
+        {(audience === "professionnel" || page === "options") && <div className="professional-options" data-reveal><div className="option-intro"><p className="kicker">POUR LES ENTREPRISES</p><OptionHeading>Options professionnelles.</OptionHeading><p>Des compléments pour diffuser votre contenu sur plusieurs canaux et respecter votre identité de marque.</p></div><div className="option-grid">{professionalOptions.map(([name, price, note]) => <article key={name}><div><h4>{name}</h4><p>{note}</p></div><strong><small>{price === "inclus" ? "DANS LE FORFAIT · TTC" : "À PARTIR DE · TTC"}</small>{price}</strong></article>)}</div></div>}
+        {home && <a className="text-link" href="/options">Toutes les options <span>→</span></a>}
       </div>
+      </>}
       <p className="pricing-note" data-reveal><strong>Prix affichés TTC.</strong> En raison de la franchise en base de TVA, le prix HT est égal au prix TTC : TVA non applicable, art. 293 B du CGI. Prestations réalisées à partir des fichiers fournis par le client. BG EDITWORKS est un studio indépendant de post-production et ne propose pas de tournage dans ces forfaits. Toute musique, police, image ou ressource payante nécessitant une licence est chiffrée séparément.</p>
-      <div className="conditions" data-reveal><p className="kicker">CONDITIONS DE COLLABORATION</p><div><p><b>Devis avant démarrage.</b> Le périmètre, le calendrier, les livrables et le tarif sont validés avant le début de la prestation.</p><p><b>Brief précis.</b> Pour l’animation 3D de base, le client fournit avant démarrage la référence, la durée, le format, les éléments graphiques et le résultat attendu. Une seule version est livrée.</p><p><b>Corrections encadrées.</b> Toute nouvelle version, changement de direction ou demande hors périmètre fait l’objet d’un complément après accord.</p><p><b>Paiement et droits.</b> L’échéancier, les éventuels acomptes et la cession des droits d’utilisation sont précisés dans le devis.</p></div></div>
-    </section>
+      {show("offres") && <div className="conditions" data-reveal><p className="kicker">CONDITIONS DE COLLABORATION</p><div><p><b>Devis avant démarrage.</b> Le périmètre, le calendrier, les livrables et le tarif sont validés avant le début de la prestation.</p><p><b>Brief précis.</b> Pour l’animation 3D de base, le client fournit avant démarrage la référence, la durée, le format, les éléments graphiques et le résultat attendu. Une seule version est livrée.</p><p><b>Corrections encadrées.</b> Toute nouvelle version, changement de direction ou demande hors périmètre fait l’objet d’un complément après accord.</p><p><b>Paiement et droits.</b> L’échéancier, les éventuels acomptes et la cession des droits d’utilisation sont précisés dans le devis.</p></div></div>}
+    </section>}
 
-    <section className="section work" id="portfolio">
-      <div className="section-heading split" data-reveal><div><p className="kicker">03 — SÉLECTION</p><PortfolioHeading>Showreel<br/><em>BG EDITWORKS.</em></PortfolioHeading></div><p><strong>Portfolio en cours de construction.</strong> Exemples présentés à titre de démonstration : une compilation de travaux en montage vidéo, motion design et animation 2D, réunie dans un montage rythmé avec transitions en fondu et bande-son dédiée.</p></div>
+    {show("portfolio") && <section className="section work" id="portfolio">
+      <div className="section-heading split" data-reveal><div><p className="kicker">03 — SÉLECTION</p><h2>Showreel<br/><em>BG EDITWORKS.</em></h2></div><p><strong>Portfolio en cours de construction.</strong> Exemples présentés à titre de démonstration : une compilation de travaux en montage vidéo, motion design et animation 2D, réunie dans un montage rythmé avec transitions en fondu et bande-son dédiée.</p></div>
       <article className="showreel-card" data-reveal><video className="showreel-video" controls preload="metadata" poster="/showreel-apercu.jpg" aria-label="Showreel BG EDITWORKS : compilation de démonstrations"><source src="/showreel.mp4" type="video/mp4"/>Votre navigateur ne prend pas en charge la vidéo.</video><div className="showreel-copy"><p className="kicker">SHOWREEL · MONTAGE & ANIMATION</p><h3>Donner du rythme à vos images.</h3><p>Exemple de compilation réunissant six identités animées, montées et enchaînées avec une transition en fondu et une bande-son dédiée.</p><div className="showreel-notes">{animationNotes.map(([title, text]) => <div key={title}><strong>{title}</strong><span>{text}</span></div>)}</div></div></article>
       <article className="showreel-card" style={{ marginTop: 28 }} data-reveal><video className="showreel-video" controls preload="metadata" playsInline aria-label="Création événementielle TOTEM SOLAIRE" poster="/totem-solaire.jpg"><source src="/totem-solaire.mp4" type="video/mp4"/>Votre navigateur ne prend pas en charge la vidéo.</video><div className="showreel-copy"><p className="kicker">CRÉATION ÉVÉNEMENTIELLE · ÉLECTRO</p><h3>TOTEM SOLAIRE</h3><p>Une création audiovisuelle pour un événement électro, mêlant montage rythmé, ambiances immersives et habillage visuel.</p><div className="showreel-notes"><div><strong>Montage</strong><span>Sélection et enchaînement des plans, progression de l’ambiance et rythme sur la musique.</span></div><div><strong>Transitions</strong><span>Déformations, poussées de zoom et secousses ponctuelles pour accentuer les temps forts.</span></div><div><strong>Habillage</strong><span>Présentation de BG EDITWORKS en ouverture, titrage animé et intégration du logo TOTEM SOLAIRE.</span></div><div><strong>Colorimétrie</strong><span>Correction colorimétrique et étalonnage : harmonisation des plans et look cinématographique aux ombres bleu-vert et aux lumières orangées.</span></div><div><strong>Finition</strong><span>Montage et composition en 4K, avec une version optimisée pour la diffusion web.</span></div></div><p>Format horizontal · 1 min 35 s</p></div></article>
 
@@ -191,16 +193,22 @@ export function SiteExperience({ focus }: { focus?: string } = {}) {
       <article className="portfolio-video-card" data-reveal><div className="portfolio-video-frame"><video controls preload="metadata" playsInline poster="/sherbrooke-apercu.jpg" aria-label="Réel du Marché de Noël de la Gare de Sherbrooke"><source src="/sherbrooke-reel.mp4" type="video/mp4"/>Votre navigateur ne prend pas en charge la vidéo.</video></div><div className="portfolio-video-copy"><p className="kicker">PROJET À LA DEMANDE D’UN CLIENT · FORMAT SOCIAL</p><h3>Marché de Noël de la Gare de Sherbrooke.</h3><p>Un réel réalisé à la demande du client à partir de ses images, pour restituer l’ambiance festive du marché dans un format vertical. Le client a apprécié le résultat.</p><div className="showreel-notes"><div><strong>Montage & cadrage</strong><span>Sélection des moments forts, remontage court et recadrage plan par plan au format vertical 9:16.</span></div><div><strong>Étalonnage</strong><span>Harmonisation des plans et travail des contrastes et des couleurs pour accompagner l’ambiance de Noël.</span></div><div><strong>Typographie & habillage</strong><span>Création de titres animés, intégration des dates et du logo, habillage dans l’univers visuel de l’événement.</span></div><div><strong>Rythme & son</strong><span>Adaptation du montage et des raccords à la musique fournie.</span></div></div><p>Format vertical · 1080 × 1920 · environ 15 secondes<br/>Images et musique fournies par le client · Post-production BG EDITWORKS</p></div></article>
       <article className="portfolio-video-card" data-reveal><div className="portfolio-video-frame"><video controls preload="metadata" playsInline poster="/lysandre-fils-affiche.jpg" aria-label="Réel publicitaire haute joaillerie Lysandre & Fils"><source src="/lysandre-fils-reel.mp4" type="video/mp4"/>Votre navigateur ne prend pas en charge la vidéo.</video></div><div className="portfolio-video-copy"><p className="kicker">PROJET DE DÉMONSTRATION · MARQUE FICTIVE · FORMAT SOCIAL</p><h3>Lysandre &amp; Fils, haute joaillerie.</h3><p>Un réel publicitaire de 30 secondes pour une maison de joaillerie fictive de Lausanne : une seule bague, mise en valeur comme sur une vitrine tournante, avec un récit qui accompagne le regard jusqu’aux coordonnées de la maison.</p><div className="showreel-notes"><div><strong>Montage & rythme</strong><span>Six plans longs ralentis par interpolation optique, fondus enchaînés et coupes calés sur les attaques de la musique.</span></div><div><strong>Étalonnage & retouche</strong><span>Noirs profonds, hautes lumières maîtrisées, or rose préservé ; gravure de marque d’origine floutée par masques.</span></div><div><strong>Typographie & récit</strong><span>Textes animés en Bodoni Moda synchronisés sur la musique, placés dans la zone sûre des réseaux, carte de fin avec coordonnées.</span></div><div><strong>Son</strong><span>Musique piano et violon, extrait choisi pour s’éteindre sur la carte de fin, niveau normalisé pour le web.</span></div></div><p>Format vertical · 2160 × 3840 (4K) · 30 secondes<br/>Images Pexels (Quang Viet Nguyen) · Musique Mixkit · Post-production BG EDITWORKS</p></div></article>
       <div className="project-grid">{projects.map((project, i) => <article className={`project project-${i+1}`} key={project.mark} data-reveal><div className="project-visual" style={{backgroundImage: `linear-gradient(180deg,#05050622,#050506cc), url(${project.image})`, backgroundPosition: project.position}}><span className="frame-corner tl"/><span className="frame-corner br"/><b>{project.mark}</b><div className="timeline">{[1,2,3,4,5,6,7,8].map(n => <i key={n}/>)}</div><span className="concept-badge">Illustration de prestation</span></div><p>{project.type}</p><h3>{project.title}</h3></article>)}</div>
-    </section>
+      {home && <a className="text-link" href="/portfolio">Voir le portfolio en détail <span>→</span></a>}
+    </section>}
 
-    <section className="section process" id="methode">
-      <div className="section-heading" data-reveal><p className="kicker">04 — PROCESSUS</p><MethodHeading>Simple. Clair.<br/><em>Maîtrisé.</em></MethodHeading></div>
+    {show("methode") && <section className="section process" id="methode">
+      <div className="section-heading" data-reveal><p className="kicker">04 — PROCESSUS</p><h2>Simple. Clair.<br/><em>Maîtrisé.</em></h2></div>
       <div className="steps">{steps.map(step => <article key={step[0]} data-reveal><span>{step[0]}</span><h3>{step[1]}</h3><p>{step[2]}</p></article>)}</div>
-    </section>
+      {home && <a className="text-link" href="/methode">La méthode en détail <span>→</span></a>}
+    </section>}
+    {page === "services" && <ServicesFaq />}
+    {page === "methode" && <MethodFaq />}
+    {page === "nievre" && <NievreContent />}
 
+    {home && <>
     <section className="studio" id="studio">
       <div className="studio-visual" aria-hidden="true"><div className="monitor"><span>BG</span><i/><i/><i/></div><div className="desk"/></div>
-      <div className="studio-copy" data-reveal><p className="kicker">05 — LE STUDIO</p><StudioHeading>Un interlocuteur.<br/><em>Une vision.</em></StudioHeading><p>BG EDITWORKS est un studio indépendant : votre projet est suivi de bout en bout par une seule personne, avec une communication directe et un soin constant.</p><p>La souplesse d’un indépendant, avec une méthode structurée et une exigence professionnelle.</p><a className="text-link" href="/a-propos">DÉCOUVRIR LE STUDIO <span>→</span></a></div>
+      <div className="studio-copy" data-reveal><p className="kicker">05 — LE STUDIO</p><h2>Un interlocuteur.<br/><em>Une vision.</em></h2><p>BG EDITWORKS est un studio indépendant : votre projet est suivi de bout en bout par une seule personne, avec une communication directe et un soin constant.</p><p>La souplesse d’un indépendant, avec une méthode structurée et une exigence professionnelle.</p><a className="text-link" href="/a-propos">DÉCOUVRIR LE STUDIO <span>→</span></a> <a className="text-link" href="/monteur-video-nievre">MONTEUR VIDÉO DANS LA NIÈVRE <span>→</span></a></div>
     </section>
 
     <section className="section client-feedback" id="avis-clients" aria-labelledby="avis-clients-title">
@@ -211,13 +219,14 @@ export function SiteExperience({ focus }: { focus?: string } = {}) {
       <a className="button button-primary" href="/feedback">Laisser un avis <span aria-hidden="true">↗</span></a>
       <p className="feedback-disclosure">Votre retour peut rester privé. Toute publication nécessite votre autorisation et une vérification de la prestation.</p>
     </section>
+    </>}
 
-    <section className="contact" id="contact">
+    {page !== "nievre" && <section className="contact" id="contact">
       <p className="kicker" data-reveal>06 — CONTACT</p><h2 data-reveal>VOTRE PROCHAIN FILM<br/>COMMENCE <em>ICI.</em></h2>
       <div className="contact-row" data-reveal><div className="contact-details"><a className="phone" href="tel:+33614422782">06 14 42 27 82 <span>↗</span></a><a className="email" href="mailto:bgeditworks@gmail.com">bgeditworks@gmail.com <span>↗</span></a></div><div className="contact-actions"><a className="button button-primary" href="/devis">Devis en ligne</a><a className="button button-ghost" href="tel:+33614422782">Appeler le studio</a></div></div>
-      <p className="contact-note">Disponible pour des collaborations à distance · France</p>
-    </section>
+      <p className="contact-note">Disponible pour des collaborations à distance · France et international · en français et en anglais</p>
+    </section>}
 
-    <footer><a className="brand" href="/"><span>BG</span><b>EDITWORKS</b></a><p>Studio indépendant de post-production<br/>Montage · Motion Design · Animation 2D<br/><a href="mailto:bgeditworks@gmail.com">bgeditworks@gmail.com</a></p><div><a href="/services">Services</a><a href="/offres">Particuliers</a><a href="/offres">Professionnels</a><a href="/options">Options</a><a href="/devis">Devis en ligne</a><a href="/#contact">Contact</a><a href="/feedback">Avis clients</a><a href="/mentions-legales">Mentions légales</a></div><small>© 2026 Bertrand Paul Emmanuel GEORGES EI — BG EDITWORKS</small></footer>
+    <footer><a className="brand" href="/"><span>BG</span><b>EDITWORKS</b></a><p>Studio indépendant de post-production<br/>Montage · Motion Design · Animation 2D<br/><a href="mailto:bgeditworks@gmail.com">bgeditworks@gmail.com</a></p><div><a href="/services">Services</a><a href="/offres">Particuliers</a><a href="/offres">Professionnels</a><a href="/options">Options</a><a href="/devis">Devis en ligne</a><a href="/#contact">Contact</a><a href="/feedback">Avis clients</a><a href="/monteur-video-nievre">Monteur vidéo dans la Nièvre</a><a href="/mentions-legales">Mentions légales</a></div><small>© 2026 Bertrand Paul Emmanuel GEORGES EI — BG EDITWORKS</small></footer>
   </main>;
 }
