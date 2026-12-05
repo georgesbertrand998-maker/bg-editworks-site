@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   keywords: ["montage vidéo", "motion design", "animation 2D", "post-production", "Premiere Pro", "After Effects"],
   icons: { icon: "/favicon.png", apple: "/favicon.png" },
   robots: { index: true, follow: true },
+  verification: { google: "neip01GnJ1rdvgQg5532g5Dul3iBGOFiUPyZY0AY9f4" },
   openGraph: {
     type: "website",
     locale: "fr_FR",
