@@ -60,8 +60,65 @@ test("sitemap lists the Nièvre page", async () => {
   assert.match(xml, /https:\/\/bgeditworks\.fr\/monteur-video-nievre/);
 });
 
+const englishPages = [
+  { path: "/en", own: "Every cut, every movement", fr: "/" },
+  { path: "/en/services", own: "Every angle", fr: "/services" },
+  { path: "/en/pricing", own: "Choose your", fr: "/offres" },
+  { path: "/en/options", own: "Complete your edit.", fr: "/options" },
+  { path: "/en/portfolio", own: "Six animated identities", fr: "/portfolio" },
+  { path: "/en/process", own: "Simple. Clear.", fr: "/methode" },
+  { path: "/en/about", own: "My name is", fr: "/a-propos" },
+];
+const frenchLeftovers = ["Devis en ligne", "Voir les", "À PARTIR DE", "Ouvrir le menu", "Navigation principale", "Votre navigateur", "Retour au site", "TTC", "Demander un devis", "rushes", "Choisissez", "jours ouvrés", "en visio"];
+
+for (const { path, own, fr } of englishPages) {
+  test(`${path} is a complete English page`, async () => {
+    const response = await render(path);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1, "exactly one <h1>");
+    assert.match(html, /<html[^>]*lang="en"/, "the document itself must be declared in English");
+    assert.ok(html.includes(own), `missing own text: ${own}`);
+    const canonical = html.match(/<link[^>]*rel="canonical"[^>]*>/)?.[0] ?? "";
+    assert.ok(canonical.includes(`href="https://bgeditworks.fr${path}"`), `canonical: ${canonical}`);
+    assert.match(html, /<link[^>]*(hrefLang|hreflang)="fr"[^>]*>/, "hreflang fr missing");
+    assert.ok(!html.includes(`"fr-FR"`), "hreflang must target all French speakers, not only France");
+    const visible = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "");
+    for (const word of frenchLeftovers) assert.ok(!visible.includes(word), `${path} still contains French: ${word}`);
+  });
+  test(`${fr} links to its English version ${path}`, async () => {
+    const html = await (await render(fr)).text();
+    assert.ok(html.includes(`https://bgeditworks.fr${path}"`), `hreflang en on ${fr}`);
+    assert.ok(html.includes(`href="${path}"`), `language link on ${fr}`);
+    assert.match(html, /<html[^>]*lang="fr"/, `${fr} must stay declared in French`);
+  });
+}
+
+function amounts(html, english) {
+  const text = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").replace(/&nbsp;|\u00a0|\u202f/g, " ");
+  const found = english
+    ? [...text.matchAll(/€\s?(\d[\d,]*)/g)].map(m => m[1].replace(/,/g, ""))
+    : [...text.matchAll(/(\d[\d ]*)\s?€/g)].map(m => m[1].replace(/ /g, ""));
+  return [...new Set(found.map(n => n.replace(/^0+(?=\d)/, "")))].sort((a, b) => a - b);
+}
+
+test("English and French prices are identical", async () => {
+  const fr = amounts(await (await render("/offres")).text() + await (await render("/options")).text(), false);
+  const en = amounts(await (await render("/en/pricing")).text() + await (await render("/en/options")).text(), true);
+  assert.ok(fr.length >= 30, `only ${fr.length} French amounts found`);
+  assert.deepEqual(en, fr);
+});
+
 test("renders the branded not-found page", async () => {
   const response = await render("/page-inexistante");
   assert.equal(response.status, 404);
   assert.match(await response.text(), /hors champ/i);
+});
+
+test("unknown pages return a French 404 page", async () => {
+  const response = await render("/page-qui-n-existe-pas");
+  assert.equal(response.status, 404);
+  const html = await response.text();
+  assert.match(html, /<html[^>]*lang="fr"/);
+  assert.ok(html.includes("hors champ"), "custom 404 content");
 });

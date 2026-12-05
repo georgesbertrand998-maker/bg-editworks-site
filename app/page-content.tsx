@@ -8,7 +8,7 @@ const intros: Record<PageKey, Intro> = {
     title: ["Montage vidéo professionnel,", "de vos rushes à la publication."],
     paragraphs: [
       "Vous m’envoyez vos images, je vous rends une vidéo prête à publier : vidéos YouTube, formats courts pour Shorts, Reels et TikTok, interviews, podcasts filmés, vidéos d’entreprise et films produit.",
-      "Chaque montage peut être complété par des sous-titres, un étalonnage, un nettoyage du son et des animations en motion design. Je peux aussi préparer, en option, les versions 16:9 pour YouTube et 9:16 pour les réseaux sociaux, en recadrant chaque plan pour que le sujet reste lisible.",
+      "Chaque montage peut être complété par des sous-titres, un étalonnage, un nettoyage du son et des animations en motion design, en 2D ou en 3D. Je peux aussi préparer, en option, les versions 16:9 pour YouTube et 9:16 pour les réseaux sociaux, en recadrant chaque plan pour que le sujet reste lisible.",
       "Tout se fait à distance, à partir des fichiers que vous me confiez : BG EDITWORKS est un studio de post-production et ne propose pas de tournage.",
     ],
     links: [["Voir les tarifs", "/offres"], ["Voir le portfolio", "/portfolio"], ["Faire mon devis", "/devis"]],
