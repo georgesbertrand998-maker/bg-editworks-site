@@ -28,7 +28,7 @@ const animationNotes = [
 const steps = [
   ["01", "Échange", "Vous partagez votre objectif, vos références et vos fichiers."],
   ["02", "Cadrage", "Le besoin, le planning et les livrables sont formalisés dans un devis."],
-  ["03", "Création", "Le montage et les animations prennent forme. Le délai dépend de la taille du projet et figure au devis : pour un projet courant, première version sous 5 à 7 jours ouvrés après réception de tous vos fichiers."],
+  ["03", "Création", "Le montage et les animations prennent forme, dans le délai fixé avec vous au devis selon la durée et la complexité du projet."],
   ["04", "Ajustements", "Corrections selon les conditions définies dans le devis."],
   ["05", "Livraison", "Vous recevez les fichiers finaux, optimisés pour leur destination."],
 ];

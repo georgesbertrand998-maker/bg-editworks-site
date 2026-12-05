@@ -73,7 +73,7 @@ export function PageIntro({ page }: { page: PageKey }) {
 
 const methodFaq: [string, React.ReactNode][] = [
   ["Comment vous envoyer mes rushes ?", "Par un lien de transfert (WeTransfer, Google Drive, Dropbox…). Vous gardez vos fichiers d’origine ; je travaille sur une copie."],
-  ["Quel est le délai de livraison ?", "En général 5 à 7 jours ouvrés après réception de tous les fichiers. Le délai exact est fixé dans le devis, selon la durée et la complexité."],
+  ["Quel est le délai de livraison ?", "Le délai dépend de la durée et de la complexité du projet ; il est fixé avec vous dans le devis, avant le démarrage."],
   ["Des corrections sont-elles prévues ?", "Oui, les corrections sont prévues dans le devis. Vous commentez le premier montage, je l’ajuste, puis je livre la version finale."],
   ["Pouvez-vous livrer une même vidéo en horizontal et en vertical ?", "Oui, en option (95 € par format supplémentaire). Je prépare les versions 16:9 pour YouTube et 9:16 pour Shorts, Reels et TikTok, en recadrant chaque plan pour que le sujet reste lisible."],
   ["Travaillez-vous uniquement dans la Nièvre ?", <>Non. Je suis <a href="/monteur-video-nievre">monteur vidéo à Cosne-Cours-sur-Loire</a>, mais tout se fait à distance : je travaille pour des clients en France et dans tous les pays où l’on parle français ou anglais.</>],
@@ -104,7 +104,7 @@ const nievreFaq: [string, React.ReactNode][] = [
   ["Faites-vous le tournage ?", "Non : je suis spécialisé dans le montage et l’animation, à partir de vos images. Un téléphone récent suffit souvent."],
   ["Travaillez-vous avec des entreprises hors de la Nièvre ?", "Oui : tout se fait à distance, en France et dans tous les pays où l’on parle français ou anglais."],
   ["Combien coûte une vidéo pour les réseaux sociaux ?", <>Cela dépend de la durée et des finitions demandées. Les tarifs sont affichés sur la <a href="/offres">page Offres</a> (à partir de 40 € de l’heure, 2 heures minimum) et le <a href="/devis">devis en ligne</a> vous aide à chiffrer votre projet.</>],
-  ["En combien de temps puis-je avoir ma vidéo ?", "En général 5 à 7 jours ouvrés après réception de tous les fichiers ; le délai exact figure dans le devis."],
+  ["En combien de temps puis-je avoir ma vidéo ?", "Le délai dépend de la durée et de la complexité du projet ; il est fixé avec vous dans le devis, avant le démarrage."],
 ];
 
 export function NievreContent() {
