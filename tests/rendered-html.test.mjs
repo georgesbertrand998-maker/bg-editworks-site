@@ -173,3 +173,28 @@ test("sitemap lists the German pages", async () => {
   const xml = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
   for (const { path } of germanPages) assert.ok(xml.includes(`https://bgeditworks.fr${path}<`), path);
 });
+
+const maisonAurele = [
+  { path: "/portfolio", title: "Maison Aurèle, table gastronomique.", grading: "Étalonnage", count: "Six réalisations" },
+  { path: "/en/portfolio", title: "Maison Aurèle, fine dining.", grading: "Colour grading", count: "Six projects" },
+  { path: "/de/portfolio", title: "Maison Aurèle, gehobene Küche.", grading: "Color Grading", count: "Sechs Projekte" },
+];
+
+for (const { path, title, grading, count } of maisonAurele) {
+  test(`${path} shows the Maison Aurèle film with its description`, async () => {
+    const html = await (await render(path)).text();
+    assert.ok(html.includes('href="#maison-aurele"'), "thumbnail links to the film");
+    assert.ok(html.includes('src="/miniature-maison-aurele.webp"'), "thumbnail image");
+    assert.match(html, /<article[^>]*id="maison-aurele"[\s\S]*?<source src="\/maison-aurele-film\.mp4"[\s\S]*?<\/article>/, "video inside its article");
+    assert.ok(html.includes('poster="/maison-aurele-affiche.jpg"'), "poster");
+    for (const text of [title, grading, count]) assert.ok(html.includes(text), `missing: ${text}`);
+  });
+}
+
+test("Maison Aurèle assets exist and stay under the 25 MiB hosting limit", async () => {
+  const { stat } = await import("node:fs/promises");
+  for (const file of ["maison-aurele-film.mp4", "maison-aurele-affiche.jpg", "miniature-maison-aurele.webp"]) {
+    const { size } = await stat(new URL(`../public/${file}`, import.meta.url));
+    assert.ok(size > 0 && size < 25 * 1024 * 1024, `${file}: ${size}`);
+  }
+});
