@@ -200,9 +200,9 @@ test("Maison Aurèle assets exist and stay under the 25 MiB hosting limit", asyn
 });
 
 const oopCafes = [
-  { path: "/portfolio", title: "OOP’ Cafés de spécialité, Bretagne.", caption: "Film carré de 45 s pour Instagram", label: "ESSAI OFFERT", alt: "Film de marque pour OOP’ Cafés de spécialité" },
-  { path: "/en/portfolio", title: "OOP’ specialty coffee, Brittany.", caption: "45-second square film for Instagram", label: "FREE TRIAL", alt: "Brand film for OOP’ specialty coffee" },
-  { path: "/de/portfolio", title: "OOP’ Spezialitätenkaffee, Bretagne.", caption: "Quadratischer 45-Sekunden-Film für Instagram", label: "KOSTENLOSER TEST", alt: "Markenfilm für OOP’ Spezialitätenkaffee" },
+  { path: "/portfolio", title: "OOP’ Cafés de spécialité, Bretagne.", caption: "Un récit du grain à la tasse", label: "ESSAI OFFERT", alt: "Film de marque pour OOP’ Cafés de spécialité" },
+  { path: "/en/portfolio", title: "OOP’ specialty coffee, Brittany.", caption: "A bean-to-cup story", label: "FREE TRIAL", alt: "Brand film for OOP’ specialty coffee" },
+  { path: "/de/portfolio", title: "OOP’ Spezialitätenkaffee, Bretagne.", caption: "Eine Geschichte von der Bohne bis zur Tasse", label: "KOSTENLOSER TEST", alt: "Markenfilm für OOP’ Spezialitätenkaffee" },
 ];
 
 for (const { path, title, caption, alt, label } of oopCafes) {
@@ -227,6 +227,7 @@ for (const { path, translation } of [
     assert.ok(html.includes(oopQuote), "original French quote");
     assert.ok(html.includes("Carolina, OOP’ Cafés de spécialité"), "attribution");
     assert.ok(html.includes("surtout pour un premier essai"), "quote keeps its context");
+    assert.ok(html.includes("je ferai bien sûr appel à vous avec grand plaisir"), "satisfaction sentence");
     if (translation) {
       assert.ok(html.includes(translation), "translation");
       assert.match(html, /<p lang="fr"[^>]*>« Je trouve/, "French original marked lang=fr");
