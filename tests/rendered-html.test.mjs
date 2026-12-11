@@ -200,19 +200,19 @@ test("Maison Aurèle assets exist and stay under the 25 MiB hosting limit", asyn
 });
 
 const oopCafes = [
-  { path: "/portfolio", title: "OOP’ Cafés de spécialité, Bretagne.", caption: "Film carré de 45 s pour Instagram", alt: "Film de marque pour OOP’ Cafés de spécialité" },
-  { path: "/en/portfolio", title: "OOP’ specialty coffee, Brittany.", caption: "45-second square film for Instagram", alt: "Brand film for OOP’ specialty coffee" },
-  { path: "/de/portfolio", title: "OOP’ Spezialitätenkaffee, Bretagne.", caption: "Quadratischer 45-Sekunden-Film für Instagram", alt: "Markenfilm für OOP’ Spezialitätenkaffee" },
+  { path: "/portfolio", title: "OOP’ Cafés de spécialité, Bretagne.", caption: "Film carré de 45 s pour Instagram", label: "ESSAI OFFERT", alt: "Film de marque pour OOP’ Cafés de spécialité" },
+  { path: "/en/portfolio", title: "OOP’ specialty coffee, Brittany.", caption: "45-second square film for Instagram", label: "FREE TRIAL", alt: "Brand film for OOP’ specialty coffee" },
+  { path: "/de/portfolio", title: "OOP’ Spezialitätenkaffee, Bretagne.", caption: "Quadratischer 45-Sekunden-Film für Instagram", label: "KOSTENLOSER TEST", alt: "Markenfilm für OOP’ Spezialitätenkaffee" },
 ];
 
-for (const { path, title, caption, alt } of oopCafes) {
+for (const { path, title, caption, alt, label } of oopCafes) {
   test(`${path} shows the OOP’ Cafés brand film with its description`, async () => {
     const html = await (await render(path)).text();
     assert.ok(html.includes('href="#oop-cafes"'), "thumbnail links to the film");
     assert.match(html, new RegExp(`<img src="/miniature-oop-cafes\\.webp" alt="${alt}"`), "thumbnail image with its alt text");
     assert.match(html, /<article[^>]*id="oop-cafes"[\s\S]*?<source src="\/oop-cafes-film\.mp4"[\s\S]*?<\/article>/, "video inside its article");
     assert.ok(html.includes('poster="/oop-cafes-affiche.jpg"'), "poster");
-    for (const text of [title, caption]) assert.ok(html.includes(text), `missing: ${text}`);
+    for (const text of [title, caption, label]) assert.ok(html.includes(text), `missing: ${text}`);
   });
 }
 
@@ -226,7 +226,12 @@ for (const { path, translation } of [
     const html = await (await render(path)).text();
     assert.ok(html.includes(oopQuote), "original French quote");
     assert.ok(html.includes("Carolina, OOP’ Cafés de spécialité"), "attribution");
-    if (translation) assert.ok(html.includes(translation), "translation");
+    assert.ok(html.includes("surtout pour un premier essai"), "quote keeps its context");
+    if (translation) {
+      assert.ok(html.includes(translation), "translation");
+      assert.match(html, /<p lang="fr"[^>]*>« Je trouve/, "French original marked lang=fr");
+      assert.ok(/Translated from French|Aus dem Französischen übersetzt/.test(html.split("Carolina, OOP’")[1] ?? ""), "translation disclosed");
+    }
   });
 }
 
