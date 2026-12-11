@@ -37,7 +37,7 @@ const intros: Record<PageKeyDe, Intro> = {
     kicker: "PORTFOLIO",
     title: ["Portfolio:", "Schnitte und Animationen."],
     paragraphs: [
-      "Eine Auswahl an Arbeiten: ein Reel für einen Weihnachtsmarkt, ein Film für eine Veranstaltung mit elektronischer Musik, ein 3D-Produktfilm, ein Gastronomiefilm für ein Restaurant, ein Reel für ein Schmuckhaus und eine Zusammenstellung animierter Logos.",
+      "Eine Auswahl an Arbeiten: ein Reel für einen Weihnachtsmarkt, ein Film für eine Veranstaltung mit elektronischer Musik, ein 3D-Produktfilm, ein Gastronomiefilm für ein Restaurant, ein Markenfilm für eine Spezialitätenkaffee-Rösterei, ein Reel für ein Schmuckhaus und eine Zusammenstellung animierter Logos.",
       "Zu jedem Projekt beschreibe ich die geleistete Arbeit: Schnitt, Rhythmus, Farbkorrektur, Typografie, Ton und Feinschliff. Demonstrationsprojekte für fiktive Marken sind als solche gekennzeichnet.",
     ],
     links: [["Leistungen ansehen", "/de/leistungen"], ["Angebot anfragen", QUOTE_MAILTO_DE]],

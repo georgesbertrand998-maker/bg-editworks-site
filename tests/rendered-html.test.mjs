@@ -175,9 +175,9 @@ test("sitemap lists the German pages", async () => {
 });
 
 const maisonAurele = [
-  { path: "/portfolio", title: "Maison Aurèle, table gastronomique.", grading: "Étalonnage", count: "Six réalisations" },
-  { path: "/en/portfolio", title: "Maison Aurèle, fine dining.", grading: "Colour grading", count: "Six projects" },
-  { path: "/de/portfolio", title: "Maison Aurèle, gehobene Küche.", grading: "Color Grading", count: "Sechs Projekte" },
+  { path: "/portfolio", title: "Maison Aurèle, table gastronomique.", grading: "Étalonnage", count: "Sept réalisations" },
+  { path: "/en/portfolio", title: "Maison Aurèle, fine dining.", grading: "Colour grading", count: "Seven projects" },
+  { path: "/de/portfolio", title: "Maison Aurèle, gehobene Küche.", grading: "Color Grading", count: "Sieben Projekte" },
 ];
 
 for (const { path, title, grading, count } of maisonAurele) {
@@ -194,6 +194,45 @@ for (const { path, title, grading, count } of maisonAurele) {
 test("Maison Aurèle assets exist and stay under the 25 MiB hosting limit", async () => {
   const { stat } = await import("node:fs/promises");
   for (const file of ["maison-aurele-film.mp4", "maison-aurele-affiche.jpg", "miniature-maison-aurele.webp"]) {
+    const { size } = await stat(new URL(`../public/${file}`, import.meta.url));
+    assert.ok(size > 0 && size < 25 * 1024 * 1024, `${file}: ${size}`);
+  }
+});
+
+const oopCafes = [
+  { path: "/portfolio", title: "OOP’ Cafés de spécialité, Bretagne.", caption: "Film carré de 45 s pour Instagram", alt: "Film de marque pour OOP’ Cafés de spécialité" },
+  { path: "/en/portfolio", title: "OOP’ specialty coffee, Brittany.", caption: "45-second square film for Instagram", alt: "Brand film for OOP’ specialty coffee" },
+  { path: "/de/portfolio", title: "OOP’ Spezialitätenkaffee, Bretagne.", caption: "Quadratischer 45-Sekunden-Film für Instagram", alt: "Markenfilm für OOP’ Spezialitätenkaffee" },
+];
+
+for (const { path, title, caption, alt } of oopCafes) {
+  test(`${path} shows the OOP’ Cafés brand film with its description`, async () => {
+    const html = await (await render(path)).text();
+    assert.ok(html.includes('href="#oop-cafes"'), "thumbnail links to the film");
+    assert.match(html, new RegExp(`<img src="/miniature-oop-cafes\\.webp" alt="${alt}"`), "thumbnail image with its alt text");
+    assert.match(html, /<article[^>]*id="oop-cafes"[\s\S]*?<source src="\/oop-cafes-film\.mp4"[\s\S]*?<\/article>/, "video inside its article");
+    assert.ok(html.includes('poster="/oop-cafes-affiche.jpg"'), "poster");
+    for (const text of [title, caption]) assert.ok(html.includes(text), `missing: ${text}`);
+  });
+}
+
+const oopQuote = "Bravo pour votre travail et votre créativité.";
+for (const { path, translation } of [
+  { path: "/", translation: null },
+  { path: "/en", translation: "Well done on your work and your creativity." },
+  { path: "/de", translation: "Bravo für Ihre Arbeit und Ihre Kreativität." },
+]) {
+  test(`${path} shows Carolina’s review in French${translation ? " with its translation" : ""}`, async () => {
+    const html = await (await render(path)).text();
+    assert.ok(html.includes(oopQuote), "original French quote");
+    assert.ok(html.includes("Carolina, OOP’ Cafés de spécialité"), "attribution");
+    if (translation) assert.ok(html.includes(translation), "translation");
+  });
+}
+
+test("OOP’ Cafés assets exist and stay under the 25 MiB hosting limit", async () => {
+  const { stat } = await import("node:fs/promises");
+  for (const file of ["oop-cafes-film.mp4", "oop-cafes-affiche.jpg", "miniature-oop-cafes.webp"]) {
     const { size } = await stat(new URL(`../public/${file}`, import.meta.url));
     assert.ok(size > 0 && size < 25 * 1024 * 1024, `${file}: ${size}`);
   }
