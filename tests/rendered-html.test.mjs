@@ -175,9 +175,9 @@ test("sitemap lists the German pages", async () => {
 });
 
 const maisonAurele = [
-  { path: "/portfolio", title: "Maison Aurèle, table gastronomique.", grading: "Étalonnage", count: "Sept réalisations" },
-  { path: "/en/portfolio", title: "Maison Aurèle, fine dining.", grading: "Colour grading", count: "Seven projects" },
-  { path: "/de/portfolio", title: "Maison Aurèle, gehobene Küche.", grading: "Color Grading", count: "Sieben Projekte" },
+  { path: "/portfolio", title: "Maison Aurèle, table gastronomique.", grading: "Étalonnage", count: "Huit réalisations" },
+  { path: "/en/portfolio", title: "Maison Aurèle, fine dining.", grading: "Colour grading", count: "Eight projects" },
+  { path: "/de/portfolio", title: "Maison Aurèle, gehobene Küche.", grading: "Color Grading", count: "Acht Projekte" },
 ];
 
 for (const { path, title, grading, count } of maisonAurele) {
@@ -239,6 +239,31 @@ for (const { path, translation } of [
 test("OOP’ Cafés assets exist and stay under the 25 MiB hosting limit", async () => {
   const { stat } = await import("node:fs/promises");
   for (const file of ["oop-cafes-film.mp4", "oop-cafes-affiche.jpg", "miniature-oop-cafes.webp"]) {
+    const { size } = await stat(new URL(`../public/${file}`, import.meta.url));
+    assert.ok(size > 0 && size < 25 * 1024 * 1024, `${file}: ${size}`);
+  }
+});
+
+const atelierVernaz = [
+  { path: "/portfolio", title: "Atelier Vernaz, ébénisterie &amp; agencement.", kind: "film d’entreprise", fictional: "Atelier Vernaz est une marque fictive" },
+  { path: "/en/portfolio", title: "Atelier Vernaz, cabinetmaking &amp; fitted interiors.", kind: "a corporate film", fictional: "Atelier Vernaz is a fictional brand" },
+  { path: "/de/portfolio", title: "Atelier Vernaz, Möbeltischlerei &amp; Innenausbau.", kind: "ein Unternehmensfilm", fictional: "Atelier Vernaz ist eine fiktive Marke" },
+];
+
+for (const { path, title, kind, fictional } of atelierVernaz) {
+  test(`${path} shows the Atelier Vernaz film with its description`, async () => {
+    const html = await (await render(path)).text();
+    assert.ok(html.includes('href="#atelier-vernaz"'), "thumbnail links to the film");
+    assert.ok(html.includes('src="/miniature-atelier-vernaz.webp"'), "thumbnail image");
+    assert.match(html, /<article[^>]*id="atelier-vernaz"[\s\S]*?<source src="\/atelier-vernaz-film\.mp4"[\s\S]*?<\/article>/, "video inside its article");
+    assert.ok(html.includes('poster="/atelier-vernaz-affiche.jpg"'), "poster");
+    for (const text of [title, kind, fictional]) assert.ok(html.includes(text), `missing: ${text}`);
+  });
+}
+
+test("Atelier Vernaz assets exist and stay under the 25 MiB hosting limit", async () => {
+  const { stat } = await import("node:fs/promises");
+  for (const file of ["atelier-vernaz-film.mp4", "atelier-vernaz-affiche.jpg", "miniature-atelier-vernaz.webp"]) {
     const { size } = await stat(new URL(`../public/${file}`, import.meta.url));
     assert.ok(size > 0 && size < 25 * 1024 * 1024, `${file}: ${size}`);
   }
